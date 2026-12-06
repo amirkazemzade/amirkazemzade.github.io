@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Amirhossein Kazemzadeh — Software Engineer specializing in native Android, Kotlin Multiplatform (KMP), Jetpack Compose, 4-layer Clean Architecture, and Edge ML."
+  />
+  <meta name="theme-color" content="#070B0E" />
+  <title>Amirhossein Kazemzadeh — Android, KMP &amp; Systems Engineer</title>
+
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070B0E'/%3E%3Cpath d='M16 18c0-2.2 1.8-4 4-4h26L30 32l16 18H20c-2.2 0-4-1.8-4-4V18z' fill='%233DDC84'/%3E%3Cpath d='M32 32l15-15v30L32 32z' fill='%2338BDF8'/%3E%3C/svg%3E"
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css?v=13" />
+  <link rel="stylesheet" href="simulator/simulator.css?v=13" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Scroll-driven reading progress bar -->
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Ambient interactive constellation canvas -->
+  <canvas id="bg-canvas" class="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle radial atmosphere -->
+  <div class="ambient-glow ambient-glow--emerald" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--cyan" aria-hidden="true"></div>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M4.5 5.5C4.5 4.67 5.17 4 6 4h12.5L11.5 12l7 8H6a1.5 1.5 0 0 1-1.5-1.5v-13Z"
+              fill="currentColor"
+            />
+            <path d="M12.2 12 19 5.2A1 1 0 0 1 20 6v12a1 1 0 0 1-1 .8L12.2 12Z" fill="#38BDF8" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong data-profile="name">Amir</strong><span class="brand-dot">.kt</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#studio">3D Simulator</a>
+        <a href="#journey">Journey</a>
+        <a href="#projects">Apps</a>
+        <a href="#architecture">Code Lab</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          id="motion-toggle"
+          class="motion-toggle"
+          title="Pause or resume decorative animations"
+        >
+          <span class="motion-toggle__dot" aria-hidden="true"></span>
+          <span class="motion-toggle__label">Pause Motion</span>
+        </button>
+        <a href="#contact" class="btn btn--sm btn--primary">Let's Talk</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- HERO SECTION -->
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="status-pill reveal-in">
+            <span class="status-pill__pulse" aria-hidden="true"></span>
+            <span data-profile="roleBadge">Software Engineer · Kotlin, Jetpack Compose &amp; KMP</span>
+          </div>
+
+          <h1 class="hero-title reveal-in">
+            Engineering <span class="text-gradient">24/7 resilient</span> Android &amp; <span class="mono-accent">KMP</span> systems.
+          </h1>
+
+          <p class="hero-subtitle reveal-in">
+            I'm <strong data-profile="fullName">Amirhossein Kazemzadeh</strong> — a Software Engineer building offline-first native Android, Compose Multiplatform, and Edge AI client architectures engineered for strict memory budgets and zero-jank reliability.
+          </p>
+
+          <div class="hero-cta-row reveal-in">
+            <a href="#projects" class="btn btn--primary">
+              <span>Explore Shipped Systems</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="#journey" class="btn btn--ghost">Career Timeline</a>
+          </div>
+
+          <dl class="hero-metrics reveal-in" id="hero-metrics" aria-label="Career impact highlights"></dl>
+        </div>
+
+        <!-- Interactive Android Device Simulator -->
+        <div class="hero-stage" aria-label="Interactive Android app preview">
+          <div class="parallax-badges" aria-hidden="true">
+            <div class="float-chip float-chip--top">
+              <span class="float-chip__icon">⚡</span>
+              <div>
+                <strong>R8 Shrunk Build</strong>
+                <small>Lean release footprint</small>
+              </div>
+            </div>
+            <div class="float-chip float-chip--bottom">
+              <span class="float-chip__icon">🧩</span>
+              <div>
+                <strong>4-Layer KMP</strong>
+                <small>Android · Linux JVM</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="device-tilt-wrap" id="device-tilt">
+            <div class="android-device" id="hero-device" data-hero-mode="phone">
+              <div class="android-device__bezel">
+                <div class="android-device__camera" aria-hidden="true"></div>
+                <div class="android-device__screen">
+                  <!-- Book Window Mini Titlebar (visible in Book Window mode) -->
+                  <div class="hero-book-bar" aria-hidden="true">
+                    <span>Media OS · KMP Window</span>
+                    <div class="hero-book-dots">
+                      <span>—</span><span>□</span><span>✕</span>
+                    </div>
+                  </div>
+                  <!-- Android Status Bar -->
+                  <div class="phone-statusbar">
+                    <span class="phone-time" id="phone-time">12:00</span>
+                    <div class="phone-status-icons" aria-hidden="true">
+                      <span>KMP</span>
+                      <span class="battery-pill">24/7</span>
+                    </div>
+                  </div>
+
+                  <!-- Simulated App Header -->
+                  <div class="phone-app-header">
+                    <div>
+                      <span class="phone-eyebrow">Amirhossein.kt</span>
+                      <h2 class="phone-title" id="phone-screen-title">Media OS</h2>
+                    </div>
+                    <span class="phone-fps-badge" id="phone-fps-badge">KMP</span>
+                  </div>
+
+                  <!-- Simulated Screen Views -->
+                  <div class="phone-views">
+                    <!-- View 1: Compose UI -->
+                    <div class="phone-view is-active" data-phone-panel="compose">
+                      <div class="m3-hero-card">
+                        <div class="m3-hero-card__top">
+                          <span class="m3-tag">Offline-First A/B</span>
+                          <span class="m3-spark" aria-hidden="true">✦</span>
+                        </div>
+                        <p class="m3-metric">24/7</p>
+                        <p class="m3-caption">Leak-free continuous playback on constrained displays</p>
+                        <div class="m3-progress-track" aria-hidden="true">
+                          <div class="m3-progress-fill"></div>
+                        </div>
+                      </div>
+
+                      <div class="m3-widget-row">
+                        <button type="button" class="m3-toggle-pill is-on" id="demo-shader-toggle">
+                          <span>R8 Full Mode</span>
+                          <strong>Release</strong>
+                        </button>
+                        <button type="button" class="m3-toggle-pill" id="demo-haptic-btn">
+                          <span>A/B Swap</span>
+                          <strong id="demo-spring-count">Slot A</strong>
+                        </button>
+                      </div>
+
+                      <div class="m3-list-card">
+                        <div class="m3-avatar" aria-hidden="true">OB</div>
+                        <div class="m3-list-copy">
+                          <strong>Crash Observability</strong>
+                          <small>Real-time edge health telemetry</small>
+                        </div>
+                        <span class="m3-pill-ok">Active</span>
+                      </div>
+                    </div>
+
+                    <!-- View 2: Heap & Memory Profile -->
+                    <div class="phone-view" data-phone-panel="perf" hidden>
+                      <div class="perf-panel">
+                        <div class="perf-header">
+                          <span>Heap Footprint (MB)</span>
+                          <strong class="perf-target">Low-RAM Budget</strong>
+                        </div>
+                        <div class="perf-bars" id="perf-bars" aria-hidden="true">
+                          <span style="--h: 42%"></span>
+                          <span style="--h: 46%"></span>
+                          <span style="--h: 38%"></span>
+                          <span style="--h: 44%"></span>
+                          <span style="--h: 48%"></span>
+                          <span style="--h: 35%"></span>
+                          <span style="--h: 43%"></span>
+                          <span style="--h: 45%"></span>
+                          <span style="--h: 40%"></span>
+                          <span style="--h: 42%"></span>
+                        </div>
+                        <div class="perf-stats-grid">
+                          <div>
+                            <small>Heap Watchdog</small>
+                            <strong>0 Leaks</strong>
+                          </div>
+                          <div>
+                            <small>Native Interop</small>
+                            <strong>JNA / JNI</strong>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="m3-list-card">
+                        <div class="m3-avatar m3-avatar--cyan" aria-hidden="true">AI</div>
+                        <div class="m3-list-copy">
+                          <strong>Edge Vision Node</strong>
+                          <small>LiteRT + ONNX + UVC/HAL</small>
+                        </div>
+                        <span class="m3-pill-ok">Edge ARM</span>
+                      </div>
+                    </div>
+
+                    <!-- View 3: KMP Stack -->
+                    <div class="phone-view" data-phone-panel="kmp" hidden>
+                      <div class="kmp-stack">
+                        <div class="kmp-layer kmp-layer--ui">
+                          <span>Compose &amp; CMP Presentation</span>
+                          <small>Jetpack Compose · Displays · Desktop</small>
+                        </div>
+                        <div class="kmp-connector" aria-hidden="true">⇅ StateFlow &amp; UseCases</div>
+                        <div class="kmp-layer kmp-layer--shared">
+                          <span>4-Layer KMP Shared Core</span>
+                          <small>Domain · Ktor · Room · Protobuf/JSON</small>
+                        </div>
+                        <div class="kmp-connector" aria-hidden="true">⇅ JNA / HAL Bindings</div>
+                        <div class="kmp-layer kmp-layer--platform">
+                          <span>Native &amp; Target Runtimes</span>
+                          <small>Android · Linux JVM · C/C++ Interop</small>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Simulated Bottom Navigation -->
+                  <div class="phone-navbar" role="tablist" aria-label="Phone preview modes">
+                    <button
+                      type="button"
+                      class="phone-nav-btn is-active"
+                      role="tab"
+                      aria-selected="true"
+                      data-phone-tab="compose"
+                      data-title="Media OS"
+                    >
+                      <span aria-hidden="true">◈</span>
+                      <span>Compose</span>
+                    </button>
+                    <button
+                      type="button"
+                      class="phone-nav-btn"
+                      role="tab"
+                      aria-selected="false"
+                      data-phone-tab="perf"
+                      data-title="Memory & Edge"
+                    >
+                      <span aria-hidden="true">◫</span>
+                      <span>Memory</span>
+                    </button>
+                    <button
+                      type="button"
+                      class="phone-nav-btn"
+                      role="tab"
+                      aria-selected="false"
+                      data-phone-tab="kmp"
+                      data-title="4-Layer KMP"
+                    >
+                      <span aria-hidden="true">⬢</span>
+                      <span>KMP</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-form-bar" role="group" aria-label="Hero quick device preview">
+            <button type="button" class="hero-form-btn is-active" data-hero-form="phone">Phone</button>
+            <button type="button" class="hero-form-btn" data-hero-form="fold">Z Fold</button>
+            <button type="button" class="hero-form-btn" data-hero-form="book">Book Window</button>
+            <a href="#studio" class="hero-form-btn hero-form-btn--cta" data-launch-studio>3D Studio ↓</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECH STACK MARQUEE -->
+    <section class="marquee-section" aria-label="Core Android technologies">
+      <div class="marquee-track-wrap">
+        <div class="marquee-track" id="tech-marquee"></div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE 3D MULTI-DEVICE SIMULATOR STUDIO -->
+    <section id="studio" class="section section--tinted">
+      <div class="container container--wide">
+        <div class="section-head scroll-reveal">
+          <span class="section-eyebrow">Interactive 3D Hardware Stage</span>
+          <h2 class="section-title">Present apps across foldables, laptops, tablets, TVs &amp; wearables</h2>
+          <p class="section-lead">
+            Orbit any 3D chassis, fold the Z Fold 8 or Z Flip across hinges, drag and maximize windows inside the Google Book laptop, or upload your own screenshots, videos, or live URL.
+          </p>
+        </div>
+
+        <div
+          id="device-simulator-root"
+          data-standalone="false"
+          data-initial-device="z-fold-8"
+          data-initial-app="asset-management"
+        ></div>
+      </div>
+    </section>
+
+    <!-- CAREER TIMELINE SECTION -->
+    <section id="journey" class="section">
+      <div class="container">
+        <div class="section-head scroll-reveal">
+          <span class="section-eyebrow">Career Evolution</span>
+          <h2 class="section-title">From Flutter foundations to 24/7 Native Android, KMP &amp; Edge AI</h2>
+          <p class="section-lead">
+            Every milestone deepened my focus on 4-layer Clean Architecture, heap-safe native interop, and deterministic client systems.
+          </p>
+        </div>
+
+        <div class="timeline" id="career-timeline">
+          <div class="timeline-spine" aria-hidden="true">
+            <div class="timeline-spine__glow"></div>
+          </div>
+          <!-- Timeline cards populated from profile-data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED PROJECTS SECTION -->
+    <section id="projects" class="section section--tinted">
+      <div class="container">
+        <div class="section-head scroll-reveal">
+          <span class="section-eyebrow">Shipped Products</span>
+          <h2 class="section-title">Apps built for scale, speed &amp; delight</h2>
+          <p class="section-lead">
+            Select any project to inspect its modular architecture, performance telemetry, and Kotlin implementation.
+          </p>
+        </div>
+
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- CODE & ARCHITECTURE LAB -->
+    <section id="architecture" class="section">
+      <div class="container">
+        <div class="section-head scroll-reveal">
+          <span class="section-eyebrow">Code Craft</span>
+          <h2 class="section-title">Inside my Android engineering toolkit</h2>
+          <p class="section-lead">
+            Clean abstractions, predictable state machines, and build tooling that keeps teams shipping fast.
+          </p>
+        </div>
+
+        <div class="ide-window scroll-reveal">
+          <div class="ide-topbar">
+            <div class="ide-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="ide-tabs" role="tablist" aria-label="Android code examples">
+              <button type="button" class="ide-tab is-active" role="tab" aria-selected="true" data-code-tab="compose">
+                OfflineAssetSync.kt
+              </button>
+              <button type="button" class="ide-tab" role="tab" aria-selected="false" data-code-tab="viewmodel">
+                NativeInteropBridge.kt
+              </button>
+              <button type="button" class="ide-tab" role="tab" aria-selected="false" data-code-tab="baseline">
+                EdgeVisionPipeline.kt
+              </button>
+              <button type="button" class="ide-tab" role="tab" aria-selected="false" data-code-tab="gradle">
+                ScreenshotTest.kt
+              </button>
+            </div>
+            <button type="button" class="ide-copy-btn" id="copy-code-btn">
+              Copy Snippet
+            </button>
+          </div>
+
+          <div class="ide-meta-bar">
+            <span id="ide-filename">OfflineAssetSyncUseCase.kt</span>
+            <span id="ide-language">Kotlin · 4-Layer Clean Architecture (KMP)</span>
+          </div>
+
+          <pre class="ide-code"><code id="ide-code-content"></code></pre>
+        </div>
+
+        <!-- Engineering Principles -->
+        <div class="principles-grid">
+          <article class="principle-card scroll-reveal">
+            <div class="principle-icon" aria-hidden="true">⚡</div>
+            <h3>24/7 Low-Memory Reliability</h3>
+            <p>
+              Systematic heap profiling, leak elimination, and R8 build shrinking so unattended embedded displays run continuous media and webviews reliably on tight RAM budgets.
+            </p>
+          </article>
+          <article class="principle-card scroll-reveal">
+            <div class="principle-icon" aria-hidden="true">🧱</div>
+            <h3>4-Layer KMP Clean Architecture</h3>
+            <p>
+              Decoupling presentation, domain, and data layers across Android and Linux Desktop JVM—paired with Compose Screenshot Testing and modular design systems.
+            </p>
+          </article>
+          <article class="principle-card scroll-reveal">
+            <div class="principle-icon" aria-hidden="true">🔌</div>
+            <h3>Native Interop &amp; Edge AI</h3>
+            <p>
+              Bridging Kotlin with C/C++ via custom JNA/JNI bindings and USB UVC/HAL pipelines running LiteRT and ONNX Runtime on edge hardware.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT CTA -->
+    <section id="contact" class="section section--cta">
+      <div class="container">
+        <div class="cta-card scroll-reveal">
+          <div class="cta-card__content">
+            <span class="section-eyebrow" data-profile="availability">Software Engineer · Android, KMP &amp; Client Systems</span>
+            <h2 class="cta-title">Let's build resilient Android &amp; KMP systems together.</h2>
+            <p class="cta-desc">
+              Available for native Android, Kotlin Multiplatform, and client systems engineering roles. Fluent in Persian and English (B2–C1).
+            </p>
+            <div class="cta-actions">
+              <a class="btn btn--primary" id="contact-email-link" data-link="email" href="mailto:amirkzm0098@gmail.com">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="2" />
+                  <path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span data-profile="email">amirkzm0098@gmail.com</span>
+              </a>
+              <a class="btn btn--ghost" data-link="github" href="https://github.com/amirkazemzade" target="_blank" rel="noopener noreferrer">
+                GitHub
+              </a>
+              <a class="btn btn--ghost" data-link="linkedin" href="https://www.linkedin.com/in/amir-kazemzade-5aa6b42b2" target="_blank" rel="noopener noreferrer">
+                LinkedIn
+              </a>
+            </div>
+          </div>
+          <div class="cta-visual" aria-hidden="true">
+            <div class="orbit-ring orbit-ring--outer"></div>
+            <div class="orbit-ring orbit-ring--inner"></div>
+            <div class="orbit-core">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M4.5 5.5C4.5 4.67 5.17 4 6 4h12.5L11.5 12l7 8H6a1.5 1.5 0 0 1-1.5-1.5v-13Z"
+                  fill="#3DDC84"
+                />
+                <path d="M12.2 12 19 5.2A1 1 0 0 1 20 6v12a1 1 0 0 1-1 .8L12.2 12Z" fill="#38BDF8" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        <span data-profile="education">B.Sc. Software Engineering · Shahrood Univ. of Tech (GPA 17.17/20)</span>
+      </p>
+      <p class="footer-meta">
+        <span data-profile="location">Mashhad, Iran</span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Project Architecture Modal (<dialog>) -->
+  <dialog id="project-dialog" class="project-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-shell">
+      <header class="dialog-header">
+        <div>
+          <span class="dialog-tag" id="dialog-tag">Project</span>
+          <h2 class="dialog-title" id="dialog-title">Project Name</h2>
+          <p class="dialog-subtitle" id="dialog-subtitle"></p>
+        </div>
+        <button type="button" class="dialog-close" id="dialog-close-btn" aria-label="Close project details">
+          ✕
+        </button>
+      </header>
+
+      <div class="dialog-body">
+        <p class="dialog-summary" id="dialog-summary"></p>
+
+        <div class="dialog-metrics" id="dialog-metrics"></div>
+
+        <div class="dialog-section">
+          <h3>Architecture &amp; Engineering Highlights</h3>
+          <ul class="dialog-list" id="dialog-architecture"></ul>
+        </div>
+
+        <div class="dialog-section">
+          <h3>Tech Stack</h3>
+          <div class="chip-row" id="dialog-stack"></div>
+        </div>
+
+        <div class="dialog-section">
+          <h3>Implementation Snapshot</h3>
+          <pre class="dialog-code"><code id="dialog-code"></code></pre>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="profile-data.js?v=13"></script>
+  <script src="app.js?v=13"></script>
+  <script type="module" src="simulator/studio-init.js?v=13"></script>
+</body>
+</html>

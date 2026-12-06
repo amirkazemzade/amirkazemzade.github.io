@@ -1,0 +1,2003 @@
+/* ==========================================================================
+   AndroidCraft Career Landing Page — Material You Dark & Motion System
+   ========================================================================== */
+
+:root {
+  --bg: #070b0e;
+  --bg-elevated: #0d141a;
+  --bg-card: rgba(15, 23, 30, 0.72);
+  --bg-card-solid: #0f171e;
+  --border: rgba(148, 163, 184, 0.16);
+  --border-accent: rgba(61, 220, 132, 0.34);
+
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+
+  --android: #3ddc84;
+  --android-dim: rgba(61, 220, 132, 0.14);
+  --cyan: #38bdf8;
+  --violet: #a78bfa;
+
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --container-max: 1180px;
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 2px solid var(--android);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 1000;
+  padding: 0.75rem 1.25rem;
+  background: var(--android);
+  color: #05140c;
+  font-weight: 700;
+  border-radius: 0 0 12px 0;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+.container {
+  width: min(var(--container-max), calc(100% - 2.5rem));
+  margin-inline: auto;
+}
+
+.container--wide {
+  width: min(1440px, calc(100% - 2rem));
+}
+
+/* ==========================================================================
+   Scroll Progress Bar (Native CSS Scroll-Driven + JS fallback)
+   ========================================================================== */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 200;
+  background: linear-gradient(90deg, var(--android), var(--cyan), var(--violet));
+  transform-origin: 0 50%;
+  transform: scaleX(var(--scroll-progress, 0));
+  pointer-events: none;
+}
+
+@supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+  @keyframes scroll-progress-fill {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  .scroll-progress {
+    animation: scroll-progress-fill linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0% 100%;
+  }
+}
+
+/* ==========================================================================
+   Ambient Background Canvas & Radial Glows
+   ========================================================================== */
+.bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.ambient-glow {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(110px);
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.24;
+  will-change: transform;
+}
+
+.ambient-glow--emerald {
+  width: 560px;
+  height: 560px;
+  top: -160px;
+  left: -120px;
+  background: radial-gradient(circle, var(--android), transparent 70%);
+}
+
+.ambient-glow--cyan {
+  width: 520px;
+  height: 520px;
+  bottom: -140px;
+  right: -120px;
+  background: radial-gradient(circle, var(--cyan), transparent 70%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ambient-glow--emerald {
+    animation: drift-emerald 18s ease-in-out infinite alternate;
+  }
+
+  .ambient-glow--cyan {
+    animation: drift-cyan 22s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes drift-emerald {
+  to {
+    transform: translate3d(80px, 60px, 0) scale(1.08);
+  }
+}
+
+@keyframes drift-cyan {
+  to {
+    transform: translate3d(-70px, -50px, 0) scale(1.1);
+  }
+}
+
+/* ==========================================================================
+   Header & Navigation
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  background: rgba(7, 11, 14, 0.72);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 70px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--android-dim);
+  color: var(--android);
+  border: 1px solid var(--border-accent);
+}
+
+.brand-dot {
+  color: var(--android);
+  font-family: var(--font-mono);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.site-nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.site-nav a:hover {
+  color: var(--text);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.motion-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  width: 148px;
+  flex-shrink: 0;
+  padding: 0.45rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.motion-toggle__label {
+  display: inline-block;
+  width: 12ch;
+  text-align: center;
+}
+
+.motion-toggle:hover {
+  border-color: var(--border-accent);
+  color: var(--text);
+}
+
+.motion-toggle__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--android);
+}
+
+body.motion-paused .motion-toggle__dot {
+  background: #f59e0b;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.45rem;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-spring), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease;
+}
+
+.btn--sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+}
+
+.btn--primary {
+  background: var(--android);
+  color: #04130a;
+  box-shadow: 0 8px 26px rgba(61, 220, 132, 0.22);
+}
+
+.btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(61, 220, 132, 0.34);
+}
+
+.btn--ghost {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn--ghost:hover {
+  border-color: var(--border-accent);
+  background: rgba(61, 220, 132, 0.08);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   Hero Section & Kinetic Typography
+   ========================================================================== */
+.hero {
+  padding: 4.5rem 0 5rem;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(61, 220, 132, 0.09);
+  border: 1px solid var(--border-accent);
+  color: var(--android);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.status-pill__pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--android);
+  box-shadow: 0 0 0 0 rgba(61, 220, 132, 0.7);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .status-pill__pulse {
+    animation: status-ping 2.4s ease-out infinite;
+  }
+}
+
+@keyframes status-ping {
+  0% {
+    box-shadow: 0 0 0 0 rgba(61, 220, 132, 0.75);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(61, 220, 132, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(61, 220, 132, 0);
+  }
+}
+
+.hero-title {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.45rem, 4.7vw, 4.1rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.text-gradient {
+  background: linear-gradient(120deg, var(--android) 10%, var(--cyan) 55%, var(--violet) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.mono-accent {
+  font-family: var(--font-mono);
+  color: var(--android);
+}
+
+.hero-subtitle {
+  margin: 0 0 2rem;
+  max-width: 58ch;
+  color: var(--text-muted);
+  font-size: 1.08rem;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-bottom: 2.75rem;
+}
+
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.hero-metric-item {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.2rem;
+}
+
+.hero-metric-item dt {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.hero-metric-item dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* Staggered entry animation for above-the-fold hero elements */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-in {
+    animation: hero-enter 0.75s var(--ease-spring) backwards;
+  }
+  .reveal-in:nth-child(2) { animation-delay: 0.08s; }
+  .reveal-in:nth-child(3) { animation-delay: 0.16s; }
+  .reveal-in:nth-child(4) { animation-delay: 0.24s; }
+  .reveal-in:nth-child(5) { animation-delay: 0.32s; }
+}
+
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   Interactive Android Device Stage
+   ========================================================================== */
+.hero-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding-block: 1.75rem;
+  perspective: 1100px;
+}
+
+.parallax-badges {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.float-chip {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 0.95rem;
+  border-radius: 16px;
+  background: rgba(13, 20, 26, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-accent);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.float-chip strong {
+  display: block;
+  font-size: 0.84rem;
+  font-family: var(--font-display);
+}
+
+.float-chip small {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--android);
+  font-family: var(--font-mono);
+}
+
+.float-chip--top {
+  top: 0;
+  left: 0;
+}
+
+.float-chip--bottom {
+  bottom: 4.75rem;
+  right: -0.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .float-chip--top {
+    animation: float-bob 5.5s ease-in-out infinite;
+  }
+
+  .float-chip--bottom {
+    animation: float-bob 6.5s ease-in-out infinite reverse;
+  }
+}
+
+@keyframes float-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.device-tilt-wrap {
+  width: min(440px, 100%);
+  height: 626px;
+  min-height: 626px;
+  display: grid;
+  place-items: center;
+  transform-style: preserve-3d;
+  transition: transform 0.2s ease-out;
+  will-change: transform;
+}
+
+.android-device {
+  width: min(326px, 86vw);
+  max-width: 100%;
+  height: 622px;
+  padding: 10px;
+  border-radius: 42px;
+  background: linear-gradient(155deg, rgba(61, 220, 132, 0.38), rgba(56, 189, 248, 0.16) 45%, rgba(255, 255, 255, 0.08));
+  box-shadow:
+    0 32px 80px rgba(0, 0, 0, 0.65),
+    0 0 60px rgba(61, 220, 132, 0.12);
+  transition: width 0.35s var(--ease-spring), border-radius 0.35s var(--ease-spring);
+}
+
+.android-device[data-hero-mode="fold"] {
+  width: min(410px, 100%);
+  border-radius: 28px;
+}
+
+.android-device[data-hero-mode="book"] {
+  width: min(440px, 100%);
+  border-radius: 20px;
+}
+
+.android-device[data-hero-mode="fold"] .android-device__bezel,
+.android-device[data-hero-mode="book"] .android-device__bezel {
+  border-radius: 18px;
+}
+
+.android-device[data-hero-mode="fold"] .android-device__screen {
+  border-radius: 14px;
+  background:
+    linear-gradient(90deg, transparent 49.2%, rgba(0, 0, 0, 0.55) 50%, transparent 50.8%),
+    linear-gradient(180deg, #0d151c 0%, #091015 100%);
+}
+
+.android-device[data-hero-mode="book"] .android-device__camera {
+  scale: 0.72;
+}
+
+.android-device[data-hero-mode="book"] .android-device__screen {
+  border-radius: 12px;
+}
+
+.hero-book-bar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 28px;
+  padding: 3px 10px;
+  margin: 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.android-device[data-hero-mode="book"] .hero-book-bar {
+  display: flex;
+}
+
+.android-device[data-hero-mode="book"] .phone-statusbar {
+  display: none;
+}
+
+.hero-book-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.hero-book-dots span {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 0.62rem;
+}
+
+.hero-form-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 1.15rem;
+  padding: 0.32rem;
+  border-radius: 999px;
+  background: rgba(13, 20, 26, 0.86);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+}
+
+.hero-form-btn {
+  padding: 0.38rem 0.78rem;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.hero-form-btn:hover {
+  color: var(--text);
+}
+
+.hero-form-btn.is-active {
+  background: var(--android-dim);
+  color: var(--android);
+}
+
+.hero-form-btn--cta {
+  background: rgba(56, 189, 248, 0.14);
+  color: var(--cyan);
+}
+
+.android-device__bezel {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 34px;
+  background: #06090c;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.android-device__camera {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #111921;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  margin: 2px auto 10px;
+  scale: 1;
+  transition: scale 0.25s ease;
+}
+
+.android-device__screen {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #0d151c 0%, #091015 100%);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+}
+
+.android-device.is-duo-fold-anim[data-hero-mode="fold"] .android-device__screen::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  z-index: 12;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.24) 45%,
+    rgba(186, 230, 253, 0.42) 50%,
+    rgba(167, 243, 208, 0.24) 55%,
+    transparent 70%
+  );
+  backdrop-filter: blur(8px) saturate(1.18);
+  -webkit-backdrop-filter: blur(8px) saturate(1.18);
+  animation: hero-duo-sweep 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes hero-duo-sweep {
+  0% {
+    opacity: 0.92;
+    transform: translate3d(-45%, 0, 0);
+    backdrop-filter: blur(9px);
+  }
+  60% {
+    opacity: 0.72;
+    transform: translate3d(12%, 0, 0);
+    backdrop-filter: blur(4px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(65%, 0, 0);
+    backdrop-filter: blur(0px);
+  }
+}
+
+.phone-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 28px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.phone-status-icons {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.battery-pill {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--android-dim);
+  color: var(--android);
+}
+
+.phone-app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.phone-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--android);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.phone-title {
+  margin: 0.1rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+}
+
+.phone-fps-badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14);
+  color: var(--cyan);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.phone-views {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.phone-view {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.phone-view[hidden] {
+  display: none;
+}
+
+.m3-hero-card {
+  position: relative;
+  padding: 14px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(61, 220, 132, 0.18), rgba(56, 189, 248, 0.1));
+  border: 1px solid var(--border-accent);
+  transition: box-shadow 0.3s ease, transform 0.3s var(--ease-spring);
+}
+
+.m3-hero-card.has-shader-glow {
+  box-shadow: 0 0 28px rgba(61, 220, 132, 0.24);
+}
+
+.m3-hero-card.spring-pop {
+  transform: scale(1.03);
+}
+
+.m3-hero-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.m3-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(7, 11, 14, 0.55);
+  color: var(--android);
+}
+
+.m3-metric {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.m3-caption {
+  margin: 4px 0 10px;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.m3-progress-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.m3-progress-fill {
+  height: 100%;
+  width: 92%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--android), var(--cyan));
+}
+
+.m3-widget-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.m3-toggle-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-spring);
+}
+
+.m3-toggle-pill:active {
+  transform: scale(0.96);
+}
+
+.m3-toggle-pill.is-on {
+  background: var(--android-dim);
+  border-color: var(--border-accent);
+}
+
+.m3-toggle-pill strong {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--android);
+}
+
+.m3-list-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+}
+
+.m3-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: var(--android-dim);
+  color: var(--android);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.m3-avatar--cyan {
+  background: rgba(56, 189, 248, 0.14);
+  color: var(--cyan);
+}
+
+.m3-list-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.m3-list-copy strong {
+  display: block;
+  font-size: 0.8rem;
+}
+
+.m3-list-copy small {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.m3-pill-ok {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(61, 220, 132, 0.12);
+  color: var(--android);
+}
+
+/* Phone Perf Panel */
+.perf-panel {
+  padding: 14px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+}
+
+.perf-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  margin-bottom: 12px;
+}
+
+.perf-target {
+  color: var(--android);
+  font-family: var(--font-mono);
+}
+
+.perf-bars {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  align-items: end;
+  gap: 5px;
+  height: 92px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed rgba(61, 220, 132, 0.3);
+}
+
+.perf-bars span {
+  height: var(--h, 45%);
+  border-radius: 6px 6px 2px 2px;
+  background: linear-gradient(180deg, var(--cyan), var(--android));
+  transition: height 0.45s ease;
+}
+
+.perf-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.perf-stats-grid small {
+  display: block;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.perf-stats-grid strong {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+/* Phone KMP Stack Panel */
+.kmp-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kmp-layer {
+  padding: 12px;
+  border-radius: 15px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.kmp-layer span {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.kmp-layer small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.kmp-layer--shared {
+  background: var(--android-dim);
+  border-color: var(--border-accent);
+}
+
+.kmp-connector {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--cyan);
+}
+
+/* Phone Bottom Nav */
+.phone-navbar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 6px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+}
+
+.phone-nav-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 4px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.phone-nav-btn.is-active {
+  background: var(--android-dim);
+  color: var(--android);
+}
+
+/* ==========================================================================
+   Tech Stack Marquee
+   ========================================================================== */
+.marquee-section {
+  border-block: 1px solid var(--border);
+  background: rgba(13, 20, 26, 0.55);
+  padding: 1rem 0;
+  overflow: hidden;
+}
+
+.marquee-track-wrap {
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  gap: 1rem;
+  width: max-content;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track {
+    animation: marquee-scroll 34s linear infinite;
+  }
+
+  .marquee-section:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.marquee-pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--android);
+}
+
+/* ==========================================================================
+   Sections & Headings
+   ========================================================================== */
+.section {
+  padding: 5.5rem 0;
+}
+
+.section--tinted {
+  background: linear-gradient(180deg, rgba(13, 20, 26, 0.45), rgba(7, 11, 14, 0));
+  border-top: 1px solid var(--border);
+}
+
+.section-head {
+  max-width: 660px;
+  margin-bottom: 3rem;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--android);
+  margin-bottom: 0.65rem;
+}
+
+.section-title {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3.2vw, 2.7rem);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+}
+
+.section-lead {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 1.02rem;
+}
+
+/* ==========================================================================
+   Scroll-Driven Reveals (Native CSS view-timeline + IntersectionObserver fallback)
+   ========================================================================== */
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes scroll-card-in {
+      from {
+        opacity: 0;
+        transform: translateY(32px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .scroll-reveal {
+      animation: scroll-card-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 16%;
+    }
+  }
+}
+
+/* JS fallback class added ONLY when native scroll-driven animations are unsupported */
+.scroll-reveal.is-fallback-hidden {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s var(--ease-spring), transform 0.6s var(--ease-spring);
+}
+
+.scroll-reveal.is-fallback-hidden.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Career Timeline
+   ========================================================================== */
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 1.75rem;
+  padding-left: 2.25rem;
+}
+
+.timeline-spine {
+  position: absolute;
+  left: 9px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: rgba(148, 163, 184, 0.18);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.timeline-spine__glow {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, var(--android), var(--cyan), var(--violet));
+  transform-origin: top center;
+}
+
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes spine-grow {
+      from {
+        transform: scaleY(0.1);
+      }
+      to {
+        transform: scaleY(1);
+      }
+    }
+
+    .timeline-spine__glow {
+      animation: spine-grow linear both;
+      animation-timeline: view();
+      animation-range: entry 10% exit 60%;
+    }
+  }
+}
+
+.timeline-card {
+  position: relative;
+  padding: 1.75rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: border-color 0.25s ease, transform 0.3s var(--ease-spring);
+}
+
+.timeline-card::before {
+  content: "";
+  position: absolute;
+  left: -2.25rem;
+  top: 2rem;
+  width: 14px;
+  height: 14px;
+  transform: translateX(3px);
+  border-radius: 50%;
+  background: var(--bg);
+  border: 3px solid var(--android);
+  box-shadow: 0 0 16px rgba(61, 220, 132, 0.5);
+}
+
+.timeline-card:hover {
+  border-color: var(--border-accent);
+  transform: translateX(4px);
+}
+
+.timeline-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.timeline-period {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: var(--android-dim);
+  color: var(--android);
+}
+
+.timeline-era {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--cyan);
+}
+
+.timeline-card h3 {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+}
+
+.timeline-card p {
+  margin: 0 0 1rem;
+  color: var(--text-muted);
+}
+
+.timeline-highlights {
+  margin: 0;
+  padding-left: 1.15rem;
+  color: var(--text);
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.93rem;
+}
+
+.timeline-highlights li::marker {
+  color: var(--android);
+}
+
+/* ==========================================================================
+   Projects Bento Grid & Spotlight Hover
+   ========================================================================== */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.project-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.85rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: border-color 0.25s ease, transform 0.3s var(--ease-spring);
+}
+
+.project-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(61, 220, 132, 0.12),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.project-card:hover::before {
+  opacity: 1;
+}
+
+.project-card:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-4px);
+}
+
+.project-tag {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--cyan);
+}
+
+.project-title {
+  margin: 0.35rem 0 0.25rem;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+}
+
+.project-subtitle {
+  margin: 0 0 0.85rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.project-impact {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--android);
+  margin-bottom: 0.85rem;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.tech-chip {
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.project-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.project-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ==========================================================================
+   Android Studio IDE Code Window & Engineering Principles
+   ========================================================================== */
+.ide-window {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: #0a1016;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.ide-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: #0f1720;
+  border-bottom: 1px solid var(--border);
+}
+
+.ide-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.ide-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(148, 163, 184, 0.28);
+}
+
+.ide-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.ide-tab {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.ide-tab.is-active {
+  background: var(--android-dim);
+  color: var(--android);
+  border-color: var(--border-accent);
+}
+
+.ide-copy-btn {
+  min-width: 118px;
+  text-align: center;
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+
+.ide-copy-btn:hover {
+  border-color: var(--border-accent);
+}
+
+.ide-meta-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.55rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-dim);
+}
+
+.ide-code {
+  margin: 0;
+  height: 415px;
+  padding: 1.35rem 1.25rem;
+  overflow: auto;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: #dbeafe;
+}
+
+.principles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.principle-card {
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+}
+
+.principle-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--android-dim);
+  margin-bottom: 0.9rem;
+  font-size: 1.15rem;
+}
+
+.principle-card h3 {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+
+.principle-card p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+/* ==========================================================================
+   Contact CTA & Orbit Graphic
+   ========================================================================== */
+.section--cta {
+  padding-bottom: 6rem;
+}
+
+.cta-card {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: 2rem;
+  align-items: center;
+  padding: 2.75rem;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(61, 220, 132, 0.12), rgba(56, 189, 248, 0.08) 55%, rgba(15, 23, 30, 0.9));
+  border: 1px solid var(--border-accent);
+}
+
+.cta-title {
+  margin: 0 0 0.8rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.4rem);
+  line-height: 1.15;
+}
+
+.cta-desc {
+  margin: 0 0 1.65rem;
+  color: var(--text-muted);
+  max-width: 56ch;
+}
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.cta-visual {
+  position: relative;
+  height: 210px;
+  display: grid;
+  place-items: center;
+}
+
+.orbit-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px dashed rgba(61, 220, 132, 0.35);
+}
+
+.orbit-ring--outer {
+  width: 196px;
+  height: 196px;
+}
+
+.orbit-ring--inner {
+  width: 132px;
+  height: 132px;
+  border-color: rgba(56, 189, 248, 0.4);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .orbit-ring--outer {
+    animation: orbit-spin 22s linear infinite;
+  }
+
+  .orbit-ring--inner {
+    animation: orbit-spin 14s linear infinite reverse;
+  }
+}
+
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.orbit-core {
+  width: 82px;
+  height: 82px;
+  border-radius: 26px;
+  display: grid;
+  place-items: center;
+  background: rgba(7, 11, 14, 0.85);
+  border: 1px solid var(--border-accent);
+  box-shadow: 0 0 36px rgba(61, 220, 132, 0.25);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 1.75rem 0;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.footer-inner p {
+  margin: 0;
+}
+
+.footer-inner code {
+  font-family: var(--font-mono);
+  color: var(--android);
+}
+
+/* ==========================================================================
+   Top-Layer Project Dialog (@starting-style + allow-discrete + overlay)
+   ========================================================================== */
+.project-dialog {
+  width: min(740px, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2.5rem);
+  padding: 0;
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card-solid);
+  color: var(--text);
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.72);
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.28s;
+  transition-timing-function: var(--ease-spring);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-dialog {
+    transform: translateY(14px) scale(0.96);
+  }
+}
+
+:is(.project-dialog[open]):where(:not([data-closing])) {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(0) scale(1);
+
+    @starting-style {
+      transform: translateY(14px) scale(0.96);
+    }
+  }
+}
+
+.project-dialog::backdrop {
+  background-color: rgba(3, 6, 9, 0);
+  backdrop-filter: blur(0px);
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 0.28s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+:is(.project-dialog[open]):where(:not([data-closing]))::backdrop {
+  background-color: rgba(3, 6, 9, 0.74);
+  backdrop-filter: blur(6px);
+
+  @starting-style {
+    background-color: rgba(3, 6, 9, 0);
+    backdrop-filter: blur(0px);
+  }
+}
+
+.dialog-shell {
+  padding: 1.75rem;
+}
+
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.dialog-tag {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--android);
+}
+
+.dialog-title {
+  margin: 0.25rem 0;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+}
+
+.dialog-subtitle {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
+.dialog-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.dialog-close:hover {
+  border-color: var(--border-accent);
+  color: var(--android);
+}
+
+.dialog-body {
+  display: grid;
+  gap: 1.35rem;
+  padding-top: 1.25rem;
+}
+
+.dialog-summary {
+  margin: 0;
+  color: var(--text);
+}
+
+.dialog-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.dialog-metric-box {
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+}
+
+.dialog-metric-box small {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.dialog-metric-box strong {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  color: var(--android);
+}
+
+.dialog-section h3 {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+}
+
+.dialog-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: var(--text-muted);
+  display: grid;
+  gap: 0.4rem;
+}
+
+.dialog-list li::marker {
+  color: var(--android);
+}
+
+.dialog-code {
+  margin: 0;
+  padding: 1rem;
+  border-radius: 14px;
+  background: #060a0e;
+  border: 1px solid var(--border);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: #dbeafe;
+}
+
+/* ==========================================================================
+   Motion Pause Toggle & Reduced Motion Safety
+   ========================================================================== */
+body.motion-paused *,
+body.motion-paused *::before,
+body.motion-paused *::after {
+  animation-play-state: paused !important;
+}
+
+body.motion-paused .device-tilt-wrap {
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal,
+  .scroll-reveal.is-fallback-hidden {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    translate: 0 0 !important;
+  }
+
+  .timeline-spine__glow {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .project-dialog,
+  .project-dialog::backdrop {
+    transition-duration: 0.1s;
+  }
+
+  .android-device.is-duo-fold-anim .android-device__screen::after {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 960px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .hero-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .projects-grid,
+  .principles-grid,
+  .cta-card {
+    grid-template-columns: 1fr;
+  }
+
+  .cta-visual {
+    display: none;
+  }
+
+  .float-chip--top {
+    left: 0;
+  }
+
+  .float-chip--bottom {
+    right: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .site-nav {
+    display: none;
+  }
+
+  .header-actions {
+    gap: 0.45rem;
+  }
+
+  .motion-toggle {
+    width: 128px;
+    padding: 0.4rem 0.5rem;
+    font-size: 0.72rem;
+  }
+
+  .btn--sm {
+    padding: 0.42rem 0.8rem;
+    font-size: 0.78rem;
+  }
+
+  .parallax-badges {
+    display: none;
+  }
+
+  .dialog-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .cta-card {
+    padding: 1.75rem;
+  }
+}
