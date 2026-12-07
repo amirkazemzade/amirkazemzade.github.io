@@ -571,12 +571,61 @@
   /* --------------------------------------------------------------------------
      Boot
      -------------------------------------------------------------------------- */
+  function initMobileNav() {
+    const header = document.querySelector(".site-header");
+    const toggle = document.getElementById("mobile-nav-toggle");
+    const nav = document.getElementById("site-nav");
+    if (!header || !toggle || !nav) return;
+
+    const desktopMedia = window.matchMedia("(min-width: 769px)");
+
+    function setOpen(nextOpen, { restoreFocus = false } = {}) {
+      header.classList.toggle("is-mobile-open", nextOpen);
+      toggle.setAttribute("aria-expanded", String(nextOpen));
+      if (!nextOpen && restoreFocus) {
+        toggle.focus();
+      }
+    }
+
+    toggle.addEventListener("click", () => {
+      const isOpen = header.classList.contains("is-mobile-open");
+      setOpen(!isOpen);
+    });
+
+    nav.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (header.classList.contains("is-mobile-open") && !header.contains(event.target)) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && header.classList.contains("is-mobile-open")) {
+        const wasInsideNav = nav.contains(document.activeElement);
+        setOpen(false, { restoreFocus: wasInsideNav });
+      }
+    });
+
+    desktopMedia.addEventListener("change", (event) => {
+      if (event.matches && header.classList.contains("is-mobile-open")) {
+        setOpen(false);
+      }
+    });
+  }
+
+  // ── Boot ──────────────────────────────────────────────────────────────────────
   hydrateProfile();
   renderMetrics();
   renderMarquee();
   renderTimeline();
   renderProjects();
   syncMotionUi();
+  initMobileNav();
   initBackgroundCanvas();
   initPhoneSimulator();
   initProjectSpotlights();

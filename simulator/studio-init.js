@@ -24,7 +24,7 @@ async function bootSimulator() {
 
   let simulator;
   try {
-    const { DeviceSimulator } = await import('./SimulatorController.js?v=13');
+    const { DeviceSimulator } = await import('./SimulatorController.js?v=14');
     simulator = new DeviceSimulator({
       mountEl: root,
       initialDevice,
@@ -33,7 +33,7 @@ async function bootSimulator() {
     });
   } catch (err) {
     console.warn('Three.js simulator module failed to load; using CSS 3D fallback.', err);
-    const { FallbackSimulator } = await import('./FallbackSimulator.js?v=13');
+    const { FallbackSimulator } = await import('./FallbackSimulator.js?v=14');
     simulator = new FallbackSimulator({
       mountEl: root,
       initialDevice,

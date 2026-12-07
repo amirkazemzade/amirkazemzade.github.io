@@ -9,12 +9,12 @@
  */
 
 import * as THREE from 'three';
-import { getDeviceSpec } from '../DeviceCatalog.js?v=13';
+import { getDeviceSpec } from '../DeviceCatalog.js?v=14';
 import {
   createCutoutScreenSlot,
   createRoundedBar,
   getWatchChapterTexture,
-} from './GeometryUtils.js?v=13';
+} from './GeometryUtils.js?v=14';
 
 function buildStrapBand(width, caseRadius, dir, strapMat, metalMat) {
   const group = new THREE.Group();

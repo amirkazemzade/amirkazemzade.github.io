@@ -4,7 +4,7 @@
  * with crisp SVG vector artwork across all 7 devices.
  */
 
-import { APP_ICONS, ASSET_ART } from './AppIcons.js?v=13';
+import { APP_ICONS, ASSET_ART } from './AppIcons.js?v=14';
 
 export const APP_DEFINITIONS = [
   {

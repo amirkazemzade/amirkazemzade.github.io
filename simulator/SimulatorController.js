@@ -11,10 +11,10 @@ import {
   FINISH_PRESETS,
   STAGE_SCENES,
   getDeviceSpec,
-} from './DeviceCatalog.js?v=13';
-import { HybridStage } from './HybridStage.js?v=13';
-import { AppPresenter } from './apps/AppPresenter.js?v=13';
-import { DEVICE_ICONS } from './apps/AppIcons.js?v=13';
+} from './DeviceCatalog.js?v=14';
+import { HybridStage } from './HybridStage.js?v=14';
+import { AppPresenter } from './apps/AppPresenter.js?v=14';
+import { DEVICE_ICONS } from './apps/AppIcons.js?v=14';
 
 export class DeviceSimulator {
   constructor({
@@ -64,76 +64,78 @@ export class DeviceSimulator {
         <!-- Full-Bleed Showcase Workspace -->
         <div class="sim-workspace">
           <div class="sim-viewport-wrap">
-            <!-- Primary Top Glass Bar -->
-            <div class="sim-topbar">
-              <div class="sim-device-tabs" role="tablist" aria-label="Simulated devices">
-                ${DEVICES.map(
-                  (d, i) => `
-                  <button
-                    type="button"
-                    class="sim-device-tab ${d.id === this.activeDeviceId ? 'is-active' : ''}"
-                    role="tab"
-                    aria-selected="${d.id === this.activeDeviceId}"
-                    data-sim-device="${d.id}"
-                    title="${d.name} (Shortcut: ${i + 1})"
-                  >
-                    <span class="sim-device-tab__icon" aria-hidden="true">${DEVICE_ICONS[d.id] || ''}</span>
-                    <span class="sim-device-tab__name">${d.shortName}</span>
-                  </button>`
-                ).join('')}
+            <!-- Unified Top Glass Chrome Stack (Prevents Overlap at Any Width) -->
+            <div class="sim-chrome-top">
+              <div class="sim-topbar">
+                <div class="sim-device-tabs" role="tablist" aria-label="Simulated devices">
+                  ${DEVICES.map(
+                    (d, i) => `
+                    <button
+                      type="button"
+                      class="sim-device-tab ${d.id === this.activeDeviceId ? 'is-active' : ''}"
+                      role="tab"
+                      aria-selected="${d.id === this.activeDeviceId}"
+                      data-sim-device="${d.id}"
+                      title="${d.name} (Shortcut: ${i + 1})"
+                    >
+                      <span class="sim-device-tab__icon" aria-hidden="true">${DEVICE_ICONS[d.id] || ''}</span>
+                      <span class="sim-device-tab__name">${d.shortName}</span>
+                    </button>`
+                  ).join('')}
+                </div>
+
+                <div class="sim-topbar-actions">
+                  <button type="button" class="sim-pill-action sim-pill-action--choreo" data-sim-choreo title="Play Keynote reveal animation">
+                    <span>▶</span>
+                    <span data-sim-choreo-label>Unfold Reveal</span>
+                  </button>
+                  <button type="button" class="sim-pill-action" data-sim-drawer-toggle aria-expanded="false">
+                    <span>⚙</span>
+                    <span>Customize</span>
+                  </button>
+                  <button type="button" class="sim-icon-action" data-sim-snapshot title="Export PNG snapshot" aria-label="Export PNG snapshot">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                  </button>
+                  <button type="button" class="sim-icon-action" data-sim-hide-hud title="Hide HUD chrome (H)" aria-label="Hide HUD chrome" aria-pressed="false">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                  <button type="button" class="sim-icon-action" data-sim-cinema title="Toggle Cinema fullscreen" aria-label="Toggle Cinema fullscreen" aria-pressed="false">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+                  </button>
+                  ${
+                    this.mountEl?.dataset?.singleFile === 'true'
+                      ? ''
+                      : this.standalone
+                      ? `<a href="index.html" class="sim-pill-link">← Portfolio</a>`
+                      : `<a href="simulator.html" class="sim-pill-link" target="_blank" rel="noopener noreferrer">Standalone ↗</a>`
+                  }
+                </div>
               </div>
 
-              <div class="sim-topbar-actions">
-                <button type="button" class="sim-pill-action sim-pill-action--choreo" data-sim-choreo title="Play Keynote reveal animation">
-                  <span>▶</span>
-                  <span data-sim-choreo-label>Unfold Reveal</span>
-                </button>
-                <button type="button" class="sim-pill-action" data-sim-drawer-toggle aria-expanded="false">
-                  <span>⚙</span>
-                  <span>Customize</span>
-                </button>
-                <button type="button" class="sim-icon-action" data-sim-snapshot title="Export PNG snapshot" aria-label="Export PNG snapshot">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                </button>
-                <button type="button" class="sim-icon-action" data-sim-hide-hud title="Hide HUD chrome (H)" aria-label="Hide HUD chrome" aria-pressed="false">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                </button>
-                <button type="button" class="sim-icon-action" data-sim-cinema title="Toggle Cinema fullscreen" aria-label="Toggle Cinema fullscreen" aria-pressed="false">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
-                </button>
-                ${
-                  this.mountEl?.dataset?.singleFile === 'true'
-                    ? ''
-                    : this.standalone
-                    ? `<a href="index.html" class="sim-pill-link">← Portfolio</a>`
-                    : `<a href="simulator.html" class="sim-pill-link" target="_blank" rel="noopener noreferrer">Standalone ↗</a>`
-                }
-              </div>
-            </div>
+              <!-- Secondary Floating Camera & Mode Pills -->
+              <div class="sim-hud sim-hud--top">
+                <div class="sim-seg-group" role="group" aria-label="Pointer mode">
+                  <button type="button" class="sim-hud-btn is-active" data-sim-interact="smart" aria-pressed="true">
+                    Interact App
+                  </button>
+                  <button type="button" class="sim-hud-btn" data-sim-interact="orbit" aria-pressed="false">
+                    3D Orbit
+                  </button>
+                </div>
 
-            <!-- Secondary Floating Camera & Mode Pills -->
-            <div class="sim-hud sim-hud--top">
-              <div class="sim-seg-group" role="group" aria-label="Pointer mode">
-                <button type="button" class="sim-hud-btn is-active" data-sim-interact="smart" aria-pressed="true">
-                  Interact App
-                </button>
-                <button type="button" class="sim-hud-btn" data-sim-interact="orbit" aria-pressed="false">
-                  3D Orbit
-                </button>
-              </div>
+                <div class="sim-seg-group" role="group" aria-label="Camera angles">
+                  <button type="button" class="sim-hud-btn" data-sim-cam="hero">3/4 Hero</button>
+                  <button type="button" class="sim-hud-btn" data-sim-cam="front">Front</button>
+                  <button type="button" class="sim-hud-btn" data-sim-cam="side">Hinge / Side</button>
+                  <button type="button" class="sim-hud-btn" data-sim-cam="rear">Rear</button>
+                </div>
 
-              <div class="sim-seg-group" role="group" aria-label="Camera angles">
-                <button type="button" class="sim-hud-btn" data-sim-cam="hero">3/4 Hero</button>
-                <button type="button" class="sim-hud-btn" data-sim-cam="front">Front</button>
-                <button type="button" class="sim-hud-btn" data-sim-cam="side">Hinge / Side</button>
-                <button type="button" class="sim-hud-btn" data-sim-cam="rear">Rear</button>
-              </div>
-
-              <div class="sim-seg-group">
-                <button type="button" class="sim-hud-btn" data-sim-turntable aria-pressed="false" title="Toggle turntable rotation">
-                  ⟳ Spin
-                </button>
-                <span class="sim-tagline-pill" data-sim-tagline></span>
+                <div class="sim-seg-group">
+                  <button type="button" class="sim-hud-btn" data-sim-turntable aria-pressed="false" title="Toggle turntable rotation">
+                    ⟳ Spin
+                  </button>
+                  <span class="sim-tagline-pill" data-sim-tagline></span>
+                </div>
               </div>
             </div>
 
@@ -468,6 +470,10 @@ export class DeviceSimulator {
 
   _bindKeyboardShortcuts() {
     window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && this.isDrawerOpen) {
+        this.toggleDrawer(false);
+        return;
+      }
       if (e.target.matches('input, textarea, select')) return;
       if (!this.mountEl.contains(document.activeElement) && !this.standalone) return;
 

@@ -13,16 +13,16 @@ import * as THREE from 'three';
 import { CSS3DRenderer } from 'three/addons/renderers/CSS3DRenderer.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-import { STAGE_SCENES, getDeviceSpec } from './DeviceCatalog.js?v=13';
-import { StudioEnvironment, buildSoftboxEnvironment } from './StudioEnvironment.js?v=13';
-import { applyFinishToMaterials, createFinishMaterials } from './builders/GeometryUtils.js?v=13';
-import { buildZFoldDevice } from './builders/ZFoldBuilder.js?v=13';
-import { buildLaptopDevice } from './builders/LaptopBuilder.js?v=13';
-import { buildPhoneDevice } from './builders/PhoneBuilder.js?v=13';
-import { buildTabletDevice } from './builders/TabletBuilder.js?v=13';
-import { buildTvKioskDevice } from './builders/TvKioskBuilder.js?v=13';
-import { buildZFlipDevice } from './builders/ZFlipBuilder.js?v=13';
-import { buildWatchDevice } from './builders/WatchBuilder.js?v=13';
+import { STAGE_SCENES, computeResponsiveFov, getDeviceSpec } from './DeviceCatalog.js?v=14';
+import { StudioEnvironment, buildSoftboxEnvironment } from './StudioEnvironment.js?v=14';
+import { applyFinishToMaterials, createFinishMaterials } from './builders/GeometryUtils.js?v=14';
+import { buildZFoldDevice } from './builders/ZFoldBuilder.js?v=14';
+import { buildLaptopDevice } from './builders/LaptopBuilder.js?v=14';
+import { buildPhoneDevice } from './builders/PhoneBuilder.js?v=14';
+import { buildTabletDevice } from './builders/TabletBuilder.js?v=14';
+import { buildTvKioskDevice } from './builders/TvKioskBuilder.js?v=14';
+import { buildZFlipDevice } from './builders/ZFlipBuilder.js?v=14';
+import { buildWatchDevice } from './builders/WatchBuilder.js?v=14';
 
 const BUILDERS = {
   'z-fold-8': buildZFoldDevice,
@@ -74,11 +74,12 @@ export class HybridStage {
 
   _initThree() {
     try {
-      const width = Math.max(320, this.viewportEl.clientWidth || 960);
+      const width = Math.max(280, this.viewportEl.clientWidth || 960);
       const height = Math.max(320, this.viewportEl.clientHeight || 620);
+      const aspect = width / height;
 
       this.scene = new THREE.Scene();
-      this.camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 100);
+      this.camera = new THREE.PerspectiveCamera(computeResponsiveFov(aspect, 38), aspect, 0.1, 100);
       this.camera.position.copy(this.cameraGoalPos);
 
       this.cssRenderer = new CSS3DRenderer();
@@ -179,11 +180,17 @@ export class HybridStage {
 
   resize() {
     if (!this.webglRenderer || !this.cssRenderer || !this.camera) return;
-    const width = Math.max(300, this.viewportEl.clientWidth);
+    const width = Math.max(280, this.viewportEl.clientWidth);
     const height = Math.max(300, this.viewportEl.clientHeight);
+    const aspect = width / height;
 
-    this.camera.aspect = width / height;
+    this.camera.fov = computeResponsiveFov(aspect, 38);
+    this.camera.aspect = aspect;
     this.camera.updateProjectionMatrix();
+    if (this.controls) {
+      this.controls.minDistance = aspect < 1 ? 2.5 : 2.2;
+      this.controls.maxDistance = aspect < 1 ? 15.5 : 13.5;
+    }
     this.webglRenderer.setSize(width, height);
     this.cssRenderer.setSize(width, height);
   }

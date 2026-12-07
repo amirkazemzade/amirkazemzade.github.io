@@ -9,7 +9,7 @@
  */
 
 import * as THREE from 'three';
-import { computeZFoldKinematics, getDeviceSpec } from '../DeviceCatalog.js?v=13';
+import { computeZFoldKinematics, getDeviceSpec } from '../DeviceCatalog.js?v=14';
 import {
   applyFoldDuoVisuals,
   createCameraLens,
@@ -21,7 +21,7 @@ import {
   createUsbCPortAndSpeakers,
   createWingExtrudeGeometry,
   triggerFoldMorph,
-} from './GeometryUtils.js?v=13';
+} from './GeometryUtils.js?v=14';
 
 export function buildZFoldDevice(materials) {
   const spec = getDeviceSpec('z-fold-8');

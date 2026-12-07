@@ -467,3 +467,19 @@ export function getRestingFloorY(deviceId, state = {}) {
       return { floorY: -1.6, shadowScaleX: 2.4, shadowScaleZ: 1.2, wallMode: false };
   }
 }
+
+/**
+ * Computes aspect-aware vertical FOV so wide 3D form factors (TV, Laptop, Tablet,
+ * unfolded Z Fold 8) fit comfortably inside portrait and square mobile viewports.
+ */
+export function computeResponsiveFov(aspect, baseFov = 38, refAspect = 1.15) {
+  if (!Number.isFinite(aspect) || aspect <= 0 || aspect >= refAspect) {
+    return baseFov;
+  }
+  const safeAspect = Math.max(0.55, aspect);
+  const halfBaseRad = (baseFov * Math.PI) / 360;
+  const targetTanHoriz = Math.tan(halfBaseRad) * refAspect;
+  const vertRad = 2 * Math.atan(targetTanHoriz / safeAspect);
+  const vertDeg = (vertRad * 180) / Math.PI;
+  return Math.min(66, Math.max(baseFov, Number(vertDeg.toFixed(2))));
+}

@@ -6,8 +6,8 @@
  * on Z Fold / Z Flip.
  */
 
-import { APP_DEFINITIONS, AppStateStore, renderBuiltinAppHtml } from './BuiltinApps.js?v=13';
-import { LaptopWindowManager } from '../os/LaptopWindowManager.js?v=13';
+import { APP_DEFINITIONS, AppStateStore, renderBuiltinAppHtml } from './BuiltinApps.js?v=14';
+import { LaptopWindowManager } from '../os/LaptopWindowManager.js?v=14';
 
 export class AppPresenter {
   constructor({ onAppChange, onWindowStateChange, resolveScreenPoint } = {}) {

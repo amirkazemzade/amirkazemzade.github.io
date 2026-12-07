@@ -7,14 +7,14 @@
  */
 
 import * as THREE from 'three';
-import { getDeviceSpec } from '../DeviceCatalog.js?v=13';
+import { getDeviceSpec } from '../DeviceCatalog.js?v=14';
 import {
   createCustomRoundedRectShape,
   createCutoutScreenSlot,
   createRoundedBar,
   createWingExtrudeGeometry,
   getTvBiasTexture,
-} from './GeometryUtils.js?v=13';
+} from './GeometryUtils.js?v=14';
 
 export function buildTvKioskDevice(materials) {
   const spec = getDeviceSpec('android-tv');

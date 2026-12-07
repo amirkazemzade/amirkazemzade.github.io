@@ -56,7 +56,7 @@
 
 .sim-viewport-wrap {
   position: relative;
-  min-height: 670px;
+  min-height: clamp(480px, 75dvh, 670px);
   width: 100%;
   overflow: hidden;
   display: flex;
@@ -99,7 +99,7 @@
 .sim-viewport {
   position: relative;
   flex: 1;
-  min-height: 670px;
+  min-height: clamp(480px, 75dvh, 670px);
   touch-action: none;
   user-select: none;
   cursor: grab;
@@ -128,27 +128,38 @@
   pointer-events: none !important;
 }
 
+/* Unified Top Chrome Wrapper (eliminates topbar <-> HUD overlap at all widths) */
+.sim-chrome-top {
+  position: absolute;
+  top: max(0.85rem, env(safe-area-inset-top, 0px));
+  left: max(0.85rem, env(safe-area-inset-left, 0px));
+  right: max(0.85rem, env(safe-area-inset-right, 0px));
+  z-index: 9;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  pointer-events: none;
+  transition: opacity 0.25s ease, translate 0.25s ease;
+  translate: 0 0;
+}
+
 /* Primary Floating Top Bar */
 .sim-topbar {
-  position: absolute;
-  top: 0.9rem;
-  left: 0.9rem;
-  right: 0.9rem;
-  z-index: 9;
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.6rem;
   pointer-events: none;
-  transition: opacity 0.25s ease, translate 0.25s ease;
-  translate: 0 0;
 }
 
 .sim-device-tabs {
   display: flex;
   flex-wrap: wrap;
   gap: 0.3rem;
+  max-width: 100%;
   padding: 0.28rem;
   border-radius: 999px;
   background: var(--sim-surface);
@@ -268,10 +279,6 @@
 
 /* Secondary Floating Camera & Mode Pills */
 .sim-hud {
-  position: absolute;
-  left: 0.9rem;
-  right: 0.9rem;
-  z-index: 8;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -283,17 +290,24 @@
 }
 
 .sim-hud--top {
-  top: 4.15rem;
+  position: relative;
+  z-index: 1;
+  width: 100%;
 }
 
 .sim-hud--bottom {
-  bottom: 0.9rem;
+  position: absolute;
+  left: max(0.85rem, env(safe-area-inset-left, 0px));
+  right: max(0.85rem, env(safe-area-inset-right, 0px));
+  bottom: max(0.85rem, env(safe-area-inset-bottom, 0px));
+  z-index: 8;
   justify-content: center;
 }
 
 .sim-seg-group {
   display: inline-flex;
   align-items: center;
+  flex-shrink: 0;
   gap: 0.22rem;
   padding: 0.24rem;
   border-radius: 999px;
@@ -388,6 +402,7 @@
   transition: opacity 0.25s ease;
 }
 
+.sim-studio.is-hud-hidden .sim-chrome-top,
 .sim-studio.is-hud-hidden .sim-topbar,
 .sim-studio.is-hud-hidden .sim-hud,
 .sim-studio.is-hud-hidden .sim-orbit-hint,
@@ -457,7 +472,7 @@
   right: 0.9rem;
   bottom: 0.9rem;
   width: min(335px, calc(100% - 1.8rem));
-  z-index: 14;
+  z-index: 20;
   border-radius: 20px;
   background: rgba(10, 16, 22, 0.88);
   backdrop-filter: blur(24px);
@@ -2075,7 +2090,12 @@
 .app-media-empty { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px; padding: 24px; color: var(--sim-muted); }
 
 /* CSS 3D Fallback Stage */
-.sim-studio.is-css-fallback .sim-viewport { display: grid; place-items: center; perspective: 1200px; }
+.sim-studio.is-css-fallback .sim-viewport {
+  display: grid;
+  place-items: center;
+  padding: clamp(5.5rem, 12dvh, 7.2rem) 0.75rem 4.6rem;
+  perspective: 1200px;
+}
 .sim-css-fallback-frame {
   padding: 14px;
   border-radius: 34px;
@@ -2083,7 +2103,7 @@
   border: 1px solid rgba(255, 255, 255, 0.18);
   box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65);
 }
-.sim-fallback-screen { width: min(420px, 78vw); height: 520px; border-radius: 22px; }
+.sim-fallback-screen { width: min(420px, 78vw); height: min(440px, 50dvh); border-radius: 22px; }
 
 /* Focus Visibility & Reduced Motion */
 .sim-studio :is(button, input, a):focus-visible { outline: 2px solid var(--sim-accent); outline-offset: 2px; }
@@ -2093,32 +2113,208 @@
   .app-route-dash { animation: none; }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1060px) {
   .sim-tagline-pill,
   .sim-orbit-hint {
     display: none;
   }
 
-  .sim-hud--top {
-    top: 7.2rem;
-  }
-}
-
-@media (max-width: 720px) {
-  .sim-viewport-wrap,
-  .sim-viewport {
-    min-height: 520px;
+  .sim-topbar {
+    flex-wrap: nowrap;
   }
 
-  .sim-device-tab__name {
+  .sim-device-tabs {
+    flex: 1 1 auto;
+    min-width: 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent 100%);
+  }
+
+  .sim-device-tabs::-webkit-scrollbar,
+  .sim-topbar-actions::-webkit-scrollbar,
+  .sim-hud--top::-webkit-scrollbar {
     display: none;
   }
 
+  .sim-device-tab {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 0.38rem 0.66rem;
+    font-size: 0.76rem;
+  }
+
+  .sim-topbar-actions {
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+  }
+
+  .sim-pill-action--choreo {
+    width: auto;
+    min-width: 0;
+    padding: 0 0.7rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .sim-chrome-top {
+    top: max(0.6rem, env(safe-area-inset-top, 0px));
+    left: max(0.6rem, env(safe-area-inset-left, 0px));
+    right: max(0.6rem, env(safe-area-inset-right, 0px));
+    gap: 0.4rem;
+  }
+
   .sim-hud--top {
-    top: 4.1rem;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    justify-content: flex-start;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    mask-image: linear-gradient(to right, #000 calc(100% - 18px), transparent 100%);
+  }
+
+  .sim-hud--bottom {
+    left: max(0.6rem, env(safe-area-inset-left, 0px));
+    right: max(0.6rem, env(safe-area-inset-right, 0px));
+    bottom: max(0.6rem, env(safe-area-inset-bottom, 0px));
   }
 
   .sim-hw-group {
-    border-radius: 16px;
+    justify-content: center;
+    border-radius: 18px;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .sim-topbar {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .sim-device-tabs {
+    width: 100%;
+    flex: none;
+  }
+
+  .sim-topbar-actions {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    gap: 0.3rem;
+  }
+
+  .sim-pill-action,
+  .sim-pill-link {
+    flex-shrink: 0;
+    padding: 0 0.62rem;
+    font-size: 0.7rem;
+  }
+
+  .sim-icon-action {
+    flex-shrink: 0;
+  }
+
+  .sim-hw-group {
+    padding: 0.42rem 0.65rem;
+    gap: 0.42rem 0.6rem;
+  }
+
+  .sim-hw-divider {
+    display: none;
+  }
+
+  .sim-slider {
+    width: clamp(78px, 24vw, 118px);
+  }
+
+  .sim-drawer {
+    top: 6.9rem;
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+    width: auto;
+    border-radius: 20px;
+    background: rgba(10, 16, 22, 0.97);
+    translate: 0 calc(100% + 1.5rem);
+  }
+}
+
+@media (max-width: 380px) {
+  .sim-hw-group {
+    padding: 0.36rem 0.42rem;
+    gap: 0.35rem;
+  }
+
+  .sim-hw-group .sim-hud-btn {
+    padding: 0.28rem 0.48rem;
+    font-size: 0.69rem;
+  }
+}
+
+@media (max-height: 600px) and (orientation: landscape) {
+  .sim-viewport-wrap,
+  .sim-viewport {
+    min-height: max(350px, calc(100dvh - 1.5rem));
+  }
+
+  .sim-chrome-top {
+    top: max(0.45rem, env(safe-area-inset-top, 0px));
+    left: max(0.55rem, env(safe-area-inset-left, 0px));
+    right: max(0.55rem, env(safe-area-inset-right, 0px));
+    gap: 0.3rem;
+  }
+
+  .sim-hud--bottom {
+    bottom: max(0.45rem, env(safe-area-inset-bottom, 0px));
+  }
+
+  .sim-device-tab {
+    padding: 0.32rem 0.58rem;
+    font-size: 0.73rem;
+  }
+
+  .sim-pill-action,
+  .sim-icon-action,
+  .sim-pill-link {
+    height: 30px;
+    font-size: 0.69rem;
+  }
+
+  .sim-icon-action {
+    width: 30px;
+  }
+
+  .sim-hw-group {
+    padding: 0.32rem 0.65rem;
+  }
+
+  .sim-studio.is-css-fallback .sim-viewport {
+    padding: 5.2rem 0.75rem 3.5rem;
+  }
+
+  .sim-fallback-screen {
+    width: min(360px, 68vw);
+    height: min(175px, 42dvh);
+  }
+}
+
+@media (pointer: coarse) {
+  .sim-device-tab,
+  .sim-pill-action,
+  .sim-icon-action,
+  .sim-pill-link,
+  .sim-hud-btn,
+  .sim-drawer-close {
+    min-height: 44px;
+  }
+
+  .sim-icon-action,
+  .sim-drawer-close {
+    min-width: 44px;
   }
 }

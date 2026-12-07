@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta
     name="description"
     content="Amirhossein Kazemzadeh — Software Engineer specializing in native Android, Kotlin Multiplatform (KMP), Jetpack Compose, 4-layer Clean Architecture, and Edge ML."
@@ -23,8 +23,8 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=13" />
-  <link rel="stylesheet" href="simulator/simulator.css?v=13" />
+  <link rel="stylesheet" href="styles.css?v=14" />
+  <link rel="stylesheet" href="simulator/simulator.css?v=14" />
 
   <script type="importmap">
     {
@@ -65,7 +65,7 @@
         </span>
       </a>
 
-      <nav class="site-nav" aria-label="Primary navigation">
+      <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
         <a href="#studio">3D Simulator</a>
         <a href="#journey">Journey</a>
         <a href="#projects">Apps</a>
@@ -83,7 +83,19 @@
           <span class="motion-toggle__dot" aria-hidden="true"></span>
           <span class="motion-toggle__label">Pause Motion</span>
         </button>
-        <a href="#contact" class="btn btn--sm btn--primary">Let's Talk</a>
+        <a href="#contact" class="btn btn--sm btn--primary header-cta">Let's Talk</a>
+        <button
+          type="button"
+          id="mobile-nav-toggle"
+          class="nav-toggle"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="nav-toggle__bar" aria-hidden="true"></span>
+          <span class="nav-toggle__bar" aria-hidden="true"></span>
+          <span class="nav-toggle__bar" aria-hidden="true"></span>
+        </button>
       </div>
     </div>
   </header>
@@ -419,7 +431,7 @@
             <span id="ide-language">Kotlin · 4-Layer Clean Architecture (KMP)</span>
           </div>
 
-          <pre class="ide-code"><code id="ide-code-content"></code></pre>
+          <pre class="ide-code" tabindex="0" role="region" aria-label="Kotlin implementation example"><code id="ide-code-content"></code></pre>
         </div>
 
         <!-- Engineering Principles -->
@@ -535,14 +547,14 @@
 
         <div class="dialog-section">
           <h3>Implementation Snapshot</h3>
-          <pre class="dialog-code"><code id="dialog-code"></code></pre>
+          <pre class="dialog-code" tabindex="0" role="region" aria-label="Project source snippet"><code id="dialog-code"></code></pre>
         </div>
       </div>
     </div>
   </dialog>
 
-  <script src="profile-data.js?v=13"></script>
-  <script src="app.js?v=13"></script>
-  <script type="module" src="simulator/studio-init.js?v=13"></script>
+  <script src="profile-data.js?v=14"></script>
+  <script src="app.js?v=14"></script>
+  <script type="module" src="simulator/studio-init.js?v=14"></script>
 </body>
 </html>

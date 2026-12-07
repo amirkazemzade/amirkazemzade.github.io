@@ -8,7 +8,7 @@
  */
 
 import * as THREE from 'three';
-import { getDeviceSpec } from '../DeviceCatalog.js?v=13';
+import { getDeviceSpec } from '../DeviceCatalog.js?v=14';
 import {
   createCameraLens,
   createCustomRoundedRectShape,
@@ -17,7 +17,7 @@ import {
   createRoundedBar,
   createUsbCPortAndSpeakers,
   createWingExtrudeGeometry,
-} from './GeometryUtils.js?v=13';
+} from './GeometryUtils.js?v=14';
 
 export function buildPhoneDevice(materials) {
   const spec = getDeviceSpec('pixel-phone');

@@ -9,7 +9,7 @@
  */
 
 import * as THREE from 'three';
-import { computeLaptopKinematics, getDeviceSpec } from '../DeviceCatalog.js?v=13';
+import { computeLaptopKinematics, getDeviceSpec } from '../DeviceCatalog.js?v=14';
 import {
   createCustomRoundedRectShape,
   createCutoutScreenSlot,
@@ -18,7 +18,7 @@ import {
   createUsbCPortAndSpeakers,
   createWingExtrudeGeometry,
   getKeyboardLegendTexture,
-} from './GeometryUtils.js?v=13';
+} from './GeometryUtils.js?v=14';
 
 function createWedgeBaseGeometry(width, depth, rearT, frontT) {
   const shape = new THREE.Shape();

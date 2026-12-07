@@ -7,7 +7,7 @@
 
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { STAGE_SCENES, getRestingFloorY } from './DeviceCatalog.js?v=13';
+import { STAGE_SCENES, getRestingFloorY } from './DeviceCatalog.js?v=14';
 
 function createSoftboxTexture(innerColor, outerColor) {
   const canvas = document.createElement('canvas');

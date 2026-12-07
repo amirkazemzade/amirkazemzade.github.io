@@ -5,6 +5,7 @@ import {
   DEVICES,
   STAGE_SCENES,
   computeLaptopKinematics,
+  computeResponsiveFov,
   computeZFlipKinematics,
   computeZFoldKinematics,
   getRestingFloorY,
@@ -184,4 +185,13 @@ test('AppStateStore & BuiltinApps render all 4 apps across every pane role', () 
     assert.ok(flipTop.includes('app-flexcam-stage'), `${app.id} Z Flip top half should render FlexCam stage`);
     assert.ok(flipBottom.includes('app-flexcam-deck'), `${app.id} Z Flip bottom half should render FlexCam control deck`);
   }
+});
+
+test('computeResponsiveFov preserves desktop FOV and widens smoothly on portrait viewports', () => {
+  assert.equal(computeResponsiveFov(16 / 9, 38), 38);
+  assert.equal(computeResponsiveFov(1.15, 38), 38);
+  const tabletPortrait = computeResponsiveFov(0.75, 38);
+  const mobilePortrait = computeResponsiveFov(0.55, 38);
+  assert.ok(tabletPortrait > 38 && tabletPortrait < mobilePortrait);
+  assert.ok(mobilePortrait <= 66);
 });

@@ -4,9 +4,9 @@
  * if Three.js CDN cannot be reached offline or WebGL fails to initialize.
  */
 
-import { DEVICES, STAGE_SCENES, getDeviceSpec } from './DeviceCatalog.js?v=13';
-import { AppPresenter } from './apps/AppPresenter.js?v=13';
-import { DEVICE_ICONS } from './apps/AppIcons.js?v=13';
+import { DEVICES, STAGE_SCENES, getDeviceSpec } from './DeviceCatalog.js?v=14';
+import { AppPresenter } from './apps/AppPresenter.js?v=14';
+import { DEVICE_ICONS } from './apps/AppIcons.js?v=14';
 
 export class FallbackSimulator {
   constructor({ mountEl, initialDevice = 'z-fold-8', initialApp = 'asset-management', standalone = false }) {
@@ -35,21 +35,23 @@ export class FallbackSimulator {
       <div class="sim-studio sim-scene--${this.activeScene} is-css-fallback" data-sim-studio>
         <div class="sim-workspace">
           <div class="sim-viewport-wrap">
-            <div class="sim-topbar">
-              <div class="sim-device-tabs" role="tablist">
-                ${DEVICES.map(
-                  (d) => `
-                  <button type="button" class="sim-device-tab ${d.id === this.activeDeviceId ? 'is-active' : ''}" data-sim-device="${d.id}">
-                    <span class="sim-device-tab__icon" aria-hidden="true">${DEVICE_ICONS[d.id] || ''}</span>
-                    <span class="sim-device-tab__name">${d.shortName}</span>
-                  </button>`
-                ).join('')}
-              </div>
-              <div class="sim-topbar-actions">
-                <span class="sim-tagline-pill">CSS 3D Mode</span>
-                <button type="button" class="sim-pill-action" data-sim-drawer-toggle aria-expanded="false">
-                  <span>⚙</span><span>Customize</span>
-                </button>
+            <div class="sim-chrome-top">
+              <div class="sim-topbar">
+                <div class="sim-device-tabs" role="tablist">
+                  ${DEVICES.map(
+                    (d) => `
+                    <button type="button" class="sim-device-tab ${d.id === this.activeDeviceId ? 'is-active' : ''}" data-sim-device="${d.id}">
+                      <span class="sim-device-tab__icon" aria-hidden="true">${DEVICE_ICONS[d.id] || ''}</span>
+                      <span class="sim-device-tab__name">${d.shortName}</span>
+                    </button>`
+                  ).join('')}
+                </div>
+                <div class="sim-topbar-actions">
+                  <span class="sim-tagline-pill">CSS 3D Mode</span>
+                  <button type="button" class="sim-pill-action" data-sim-drawer-toggle aria-expanded="false">
+                    <span>⚙</span><span>Customize</span>
+                  </button>
+                </div>
               </div>
             </div>
             <div class="sim-viewport" data-sim-viewport>
@@ -137,14 +139,14 @@ export class FallbackSimulator {
     screenEl.className = 'sim-screen-surface sim-fallback-screen';
     if (spec.id === 'wear-watch') {
       screenEl.classList.add('sim-screen-surface--circle');
-      screenEl.style.width = '320px';
-      screenEl.style.height = '320px';
+      screenEl.style.width = 'min(320px, calc(100vw - 4.5rem))';
+      screenEl.style.height = 'min(320px, calc(100vw - 4.5rem))';
     } else if (spec.id === 'google-book' || spec.id === 'android-tv') {
-      screenEl.style.width = 'min(820px, 78vw)';
-      screenEl.style.height = '520px';
+      screenEl.style.width = 'min(820px, calc(100vw - 3rem))';
+      screenEl.style.height = 'min(520px, 56dvh)';
     } else if (spec.id === 'z-fold-8' || spec.id === 'android-tablet') {
-      screenEl.style.width = 'min(640px, 78vw)';
-      screenEl.style.height = '500px';
+      screenEl.style.width = 'min(640px, calc(100vw - 3rem))';
+      screenEl.style.height = 'min(500px, 56dvh)';
     }
 
     this.frameHost.innerHTML = '';

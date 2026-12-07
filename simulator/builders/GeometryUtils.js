@@ -7,7 +7,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { CSS3DObject } from 'three/addons/renderers/CSS3DRenderer.js';
-import { FINISH_PRESETS } from '../DeviceCatalog.js?v=13';
+import { FINISH_PRESETS } from '../DeviceCatalog.js?v=14';
 
 let cachedKeyboardTex = null;
 let cachedChapterTex = null;

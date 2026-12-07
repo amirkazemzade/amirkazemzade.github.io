@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#070B0E" />
   <title>3D Multi-Device App Frame Simulator</title>
 
@@ -12,7 +12,7 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="simulator/simulator.css?v=13" />
+  <link rel="stylesheet" href="simulator/simulator.css?v=14" />
 
   <script type="importmap">
     {
@@ -40,7 +40,24 @@
 
     .standalone-shell .sim-viewport-wrap,
     .standalone-shell .sim-viewport {
-      min-height: calc(100dvh - 28px);
+      min-height: calc(100dvh - 1.5rem);
+    }
+
+    @media (max-width: 720px) {
+      .standalone-shell {
+        width: 100%;
+        margin: 0;
+      }
+
+      .standalone-shell .sim-studio {
+        border-radius: 0;
+        border-inline: 0;
+      }
+
+      .standalone-shell .sim-viewport-wrap,
+      .standalone-shell .sim-viewport {
+        min-height: 100dvh;
+      }
     }
   </style>
 </head>
@@ -54,6 +71,6 @@
     ></div>
   </main>
 
-  <script type="module" src="simulator/studio-init.js?v=13"></script>
+  <script type="module" src="simulator/studio-init.js?v=14"></script>
 </body>
 </html>
