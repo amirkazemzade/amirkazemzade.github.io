@@ -1,0 +1,29 @@
+{
+  "name": "Amirhossein Kazemzadeh — Android, KMP & Systems Engineer",
+  "short_name": "Amir.kt",
+  "description": "Portfolio and interactive 3D multi-device simulator of Amirhossein Kazemzadeh, Software Engineer specializing in native Android, Kotlin Multiplatform (KMP), Jetpack Compose, and Edge AI.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070B0E",
+  "theme_color": "#070B0E",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -54,6 +54,7 @@
   function renderTimeline() {
     const container = document.getElementById("career-timeline");
     if (!container) return;
+    container.querySelectorAll(".timeline-card").forEach((el) => el.remove());
     const cardsHtml = data.timeline
       .map(
         (item) => `

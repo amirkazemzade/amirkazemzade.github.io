@@ -38,7 +38,9 @@ jobs:
         run: |
           rm -rf _site
           mkdir -p _site
-          cp index.html simulator.html app.js profile-data.js styles.css _site/
+          cp index.html simulator.html app.js profile-data.js styles.css \
+             robots.txt sitemap.xml site.webmanifest favicon.svg \
+             apple-touch-icon.png icon-512.png og-image.png _site/
           cp -r simulator _site/simulator
           touch _site/.nojekyll
 
