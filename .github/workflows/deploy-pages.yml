@@ -41,6 +41,7 @@ jobs:
           cp index.html simulator.html app.js profile-data.js styles.css \
              robots.txt sitemap.xml site.webmanifest favicon.svg \
              apple-touch-icon.png icon-512.png og-image.png _site/
+          cp seo/google58247d0729946642.html _site/
           cp -r simulator _site/simulator
           touch _site/.nojekyll
 
